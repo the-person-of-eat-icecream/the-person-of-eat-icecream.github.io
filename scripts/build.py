@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 import markdown
@@ -144,8 +144,7 @@ def card(post):
 
 
 def sidebar():
-    categories = ''.join(f'<a class="category-link" href="{url()}?category={quote(name)}#articles"><span>{esc(name)}</span><span>{count:02d}</span></a>' for name, count in CATEGORIES.items())
-    return f'''<aside class="sidebar" aria-label="博客信息"><section class="sidebar-section"><div class="profile-avatar" aria-hidden="true">w.</div><h3 class="profile-name">{esc(CONFIG['author'])}</h3><p>保持好奇，慢慢记录。<br>关于学习、创造与日常。</p><a class="text-link" href="{url('about/')}">多了解一点</a></section><section class="sidebar-section"><h3>写作分类</h3>{categories}</section><section class="sidebar-section"><p class="small-label">A NOTE TO SELF</p><p class="sidebar-note">不必等想清楚了，<br>才开始写下来。</p><p>这个博客，从一点点记录开始。</p></section></aside>'''
+    return f'''<aside class="sidebar" aria-label="博客信息"><section class="sidebar-section"><div class="profile-avatar" aria-hidden="true">w.</div><h3 class="profile-name">{esc(CONFIG['author'])}</h3><p>保持好奇，慢慢记录。<br>关于学习、创造与日常。</p><a class="text-link" href="{url('about/')}">多了解一点</a></section><section class="sidebar-section"><p class="small-label">A NOTE TO SELF</p><p class="sidebar-note">不必等想清楚了，<br>才开始写下来。</p><p>这个博客，从一点点记录开始。</p></section></aside>'''
 
 
 def listing_tools():
