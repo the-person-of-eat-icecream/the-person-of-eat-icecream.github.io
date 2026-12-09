@@ -1,7 +1,7 @@
 ---
 title: 托盘边框与深度平面定位实践
 date: 2026-12-09
-category: 项目
+category: 视觉感知
 summary: 从四周边框点云计算双臂抓取 TCP，从二维四边与深度平面恢复托盘位姿，介绍两条 RGB-D 几何定位路线及其 ROS 服务封装。
 featured: false
 ---
