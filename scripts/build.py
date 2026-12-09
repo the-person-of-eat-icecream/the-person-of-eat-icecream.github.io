@@ -179,7 +179,7 @@ def archive():
 
 def about():
     paragraphs = ''.join(f'<p>{esc(paragraph)}</p>' for paragraph in CONFIG['about'])
-    return page('关于我', f'''<main id="main" class="wrap"><div class="page-intro"><div class="eyebrow">A LITTLE ABOUT ME</div><h1>关于我，也关于这里。</h1><p>屏幕的另一边，很高兴与你相遇。</p></div><div class="about-body">{paragraphs}<div class="about-card"><strong>关于这个小站</strong><p>用一个简单的名字，记录学习、创作与日常。</p></div><h2>订阅更新</h2><p><a class="text-link" href="{url('feed.xml')}">通过 RSS 订阅新的文章</a></p></div></main>''', active='关于', path='about/')
+    return page('关于我', f'''<main id="main" class="wrap"><div class="page-intro"><div class="eyebrow">A LITTLE ABOUT ME</div><h1>关于我，也关于这里。</h1><p>屏幕的另一边，很高兴与你相遇。</p></div><div class="about-body">{paragraphs}<div class="about-card"><strong>关于这个小站</strong><p>用一个简单的名字，记录学习、创作与日常。</p></div></div></main>''', active='关于', path='about/')
 
 
 def article(post, index):
