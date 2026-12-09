@@ -115,7 +115,7 @@ def header(active):
 
 
 def footer():
-    return f'''<footer class="site-footer"><div class="wrap footer-inner"><div>© {max(post['date_obj'].year for post in POSTS)} {esc(CONFIG['author'])} <span class="footer-note"> · 记录，让想法慢慢生长。</span></div><div class="footer-links"><a href="{url('feed.xml')}">RSS 订阅</a><a href="{esc(CONFIG['github'])}">GitHub</a><a href="https://huggingface.co/spaces/lvwerra/distill-blog-template">基于 Distill</a></div></div></footer>'''
+    return f'''<footer class="site-footer"><div class="wrap footer-inner"><div>© {max(post['date_obj'].year for post in POSTS)} {esc(CONFIG['author'])} <span class="footer-note"> · 记录，让想法慢慢生长。</span></div><div class="footer-links"><a href="{url('feed.xml')}">RSS 订阅</a><a href="https://huggingface.co/spaces/lvwerra/distill-blog-template">基于 Distill</a></div></div></footer>'''
 
 
 def page(title, content, active="文章", path="", description=None, post=None):
@@ -158,9 +158,9 @@ def empty_state():
 
 def home():
     return page('你好，我是 ' + CONFIG['author'], f'''<main id="main" class="wrap personal-home">
-<section class="intro-hero" aria-labelledby="intro-title"><div class="intro-copy"><div class="eyebrow">A LITTLE INTRODUCTION</div><h1 id="intro-title">你好，我是<br><em>{esc(CONFIG['author'])}。</em></h1><p class="intro-description">这里记录我的学习、创作与日常。</p><p class="intro-welcome">欢迎来到我的个人小站。</p><div class="intro-actions"><a class="intro-primary" href="{url('notes/')}">读我的文章</a><a class="intro-secondary" href="{esc(CONFIG['github'])}">在 GitHub 找到我</a></div></div><div class="intro-portrait" aria-hidden="true"><div class="intro-orbit"><span>w.</span></div><span class="intro-portrait-caption">a space of my own.</span></div></section>
+<section class="intro-hero" aria-labelledby="intro-title"><div class="intro-copy"><div class="eyebrow">A LITTLE INTRODUCTION</div><h1 id="intro-title">你好，我是<br><em>{esc(CONFIG['author'])}。</em></h1><p class="intro-description">这里记录我的学习、创作与日常。</p><p class="intro-welcome">欢迎来到我的个人小站。</p><div class="intro-actions"><a class="intro-primary" href="{url('notes/')}">读我的文章</a></div></div><div class="intro-portrait" aria-hidden="true"><div class="intro-orbit"><span>w.</span></div><span class="intro-portrait-caption">a space of my own.</span></div></section>
 <section class="intro-about" aria-labelledby="intro-about-title"><div><div class="eyebrow">ABOUT THIS SPACE</div><h2 id="intro-about-title">一点介绍，<br>一些正在生长的记录。</h2></div><div class="intro-about-copy"><p>你好，我是 {esc(CONFIG['author'])}。这里记录我的学习、创作与日常。</p><p>这个小站用来存放文字、想法，以及动手实践的过程。希望每一次记录，都能让思考变得更清晰一点。</p><a class="text-link" href="{url('about/')}">更多关于我</a></div></section>
-<div class="intro-links"><section class="intro-link-card"><span class="eyebrow">WRITING</span><h2>文字与笔记</h2><p>把学习中的发现、实践的过程和日常随想，慢慢写下来。</p><a class="text-link" href="{url('notes/')}">浏览文章</a></section><section class="intro-link-card"><span class="eyebrow">ELSEWHERE</span><h2>保持联系</h2><p>你可以在 GitHub 找到我，也可以通过 RSS 订阅新的文章。</p><div class="intro-social"><a class="text-link" href="{esc(CONFIG['github'])}">GitHub</a><a class="text-link" href="{url('feed.xml')}">RSS 订阅</a></div></section></div>
+<div class="intro-links"><section class="intro-link-card"><span class="eyebrow">WRITING</span><h2>文字与笔记</h2><p>把学习中的发现、实践的过程和日常随想，慢慢写下来。</p><a class="text-link" href="{url('notes/')}">浏览文章</a></section><section class="intro-link-card"><span class="eyebrow">SUBSCRIBE</span><h2>订阅更新</h2><p>可以通过 RSS 订阅，在新文章发布时收到更新。</p><div class="intro-social"><a class="text-link" href="{url('feed.xml')}">RSS 订阅</a></div></section></div>
 </main>''', active='首页', description=f"你好，我是 {CONFIG['author']}。这里记录我的学习、创作与日常。")
 
 
@@ -180,12 +180,12 @@ def archive():
 
 def about():
     paragraphs = ''.join(f'<p>{esc(paragraph)}</p>' for paragraph in CONFIG['about'])
-    return page('关于我', f'''<main id="main" class="wrap"><div class="page-intro"><div class="eyebrow">A LITTLE ABOUT ME</div><h1>关于我，也关于这里。</h1><p>屏幕的另一边，很高兴与你相遇。</p></div><div class="about-body">{paragraphs}<div class="about-card"><strong>关于这个小站</strong><p>用一个简单的名字，记录学习、创作与日常。</p></div><h2>找到我</h2><p><a class="text-link" href="{esc(CONFIG['github'])}">GitHub · {esc(CONFIG['author'])}</a></p><p><a class="text-link" href="{url('feed.xml')}">通过 RSS 订阅新的文章</a></p></div></main>''', active='关于', path='about/')
+    return page('关于我', f'''<main id="main" class="wrap"><div class="page-intro"><div class="eyebrow">A LITTLE ABOUT ME</div><h1>关于我，也关于这里。</h1><p>屏幕的另一边，很高兴与你相遇。</p></div><div class="about-body">{paragraphs}<div class="about-card"><strong>关于这个小站</strong><p>用一个简单的名字，记录学习、创作与日常。</p></div><h2>订阅更新</h2><p><a class="text-link" href="{url('feed.xml')}">通过 RSS 订阅新的文章</a></p></div></main>''', active='关于', path='about/')
 
 
 def article(post, index):
     frontmatter = json.dumps({'title': post['title'], 'description': post['summary'], 'published': post['date'],
-                             'authors': [{'author': CONFIG['author'], 'authorURL': CONFIG['github']}]}, ensure_ascii=False).replace('<', '\\u003c')
+                             'authors': [{'author': CONFIG['author'], 'authorURL': absolute('about/')}]}, ensure_ascii=False).replace('<', '\\u003c')
     next_post = POSTS[(index + 1) % len(POSTS)] if len(POSTS) > 1 else None
     next_link = '' if not next_post else f'<div class="article-next"><span>接着读一篇</span><a href="{url(next_post["path"])}">{esc(next_post["title"])}</a></div>'
     toc = f'<details class="toc" open><summary>本文目录</summary>{post["toc"]}</details>' if '<li>' in post['toc'] else ''
