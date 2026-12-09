@@ -1,5 +1,5 @@
 ---
-title: 示教一次，抓取无数次：FoundationPose 位姿实践
+title: FoundationPose 位姿实践
 date: 2026-11-30
 category: 项目
 summary: 记录我对 FoundationPose 的实践与对比：统一有模型/无模型的 6D 位姿估计框架，在 Orin 上与 WAPR 同台测试，并作为 FDPose 位姿服务接入机器人链路，用示教关系计算双臂抓取目标。
