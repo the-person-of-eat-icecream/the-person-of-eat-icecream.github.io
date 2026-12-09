@@ -67,6 +67,11 @@ featured: false
 
 流程复用四边法的预处理和候选轮廓，对与周围结构粘连的大轮廓先做开运算断连，再对远侧上边和左右侧边分别筛除离群点并重拟合，交出顶面远侧两个角点；默认配置 `pose_source: three_edges` 下，不再硬搜近侧第四边，而是直接用三条顶面边、相机内参和已知长宽推算近侧边和四角点，再做 PnP。
 
+<figure>
+<img src="/assets/projects/transparent-tray/stack-head-result.jpg" alt="叠盘顶面三边法在多层透明叠盘上的检测可视化，绿线拟合远侧上边与左右侧边交出 TL 与 TR，并按实测长宽推算顶层近侧边 BL 与 BR，中心绘出红绿蓝位姿坐标轴" loading="lazy" width="930" height="600" style="width:100%;max-width:930px;height:auto;display:block;margin-inline:auto">
+<figcaption>叠盘顶面三边法（line_detect_stack_head_old）可视化示意：由顶面远侧上边与左右侧边交出 TL/TR，按实测长宽直接推算顶层近侧边 BL/BR 并求解 PnP，绕开下方多层透明叠边的重影干扰。</figcaption>
+</figure>
+
 这套做法避开了近侧叠层重影，但仍然强依赖**远侧上边清晰可见**。一旦整摞托盘推得靠里、远侧贴近货架背板，或者相机俯角把远侧上边挤到画面边缘，补全轮廓拟合就会失败。
 
 ### 3. 整摞三边与高度差法（`line_detect_height_offset`）
