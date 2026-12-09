@@ -29,8 +29,8 @@ featured: false
 内框来自屏幕区域。单屏使用该屏的范围，双屏使用两块屏幕的整体外接范围；必要时利用彩色图中的暗区域寻找屏幕。连接外框四角与内框对应四角，就能把外框和内框之间分成四块。
 
 <figure>
-<img src="/assets/projects/tray-pose/border-grasp-ai.png" alt="AI 生成的托盘边框点云原理示意图，四条彩色边带围绕两块屏幕，两侧短边中部标出抓取参考点" loading="lazy" style="width:100%;height:auto">
-<figcaption>AI 生成的原理示意图：四条彩色边带用于采集边框深度，内部屏幕与中间区域被排除，两侧短边中部作为抓取位置参考。示意图不代表算法实测结果。</figcaption>
+<img src="/assets/projects/tray-pose/border-grasp-diagram.png" alt="边框点云法原理示意图：左图展示托盘顶面四条彩色边框带（排除盘内两块屏幕）与对角切分，右图展示基座系 XY 平面四线求交与 left/right TCP 求解" loading="lazy" width="1600" height="900" style="width:100%;height:auto">
+<figcaption>边框点云法原理示意图：左图用外框减内框并沿对角连线切出四条顶面边框带，排除盘内屏幕与中间区域；右图将四条边带点云反投影至基座 XY 平面做平行边分组、尺寸约束补边与交点求解，得到 left / right TCP。</figcaption>
 </figure>
 
 这种分法把角落归属也确定下来，减少边带互相混入的情况。当前实现中，如果屏幕内框检测失败，会让这一帧失败，避免悄悄换回另一种分区规则后继续输出有偏的抓取点。这也决定了它更适合具有可辨认内框的这类托盘，不能直接套到任意实心矩形板上。
@@ -87,8 +87,8 @@ t = -d / (n · r)
 这一步利用平面约束估计该像素对应的三维位置，不需要直接读取角点或抓取点处的单个深度值。因此，即使边界附近缺深度，只要框内平面仍然可靠，也有机会恢复出位置。
 
 <figure>
-<img src="/assets/projects/tray-pose/plane-intersection-ai.png" alt="AI 生成的深度平面定位示意图，相机发出的三条射线分别与平面上的中心及两侧参考位置相交，三个位置绘有方向相同的坐标轴" loading="lazy" style="width:100%;height:auto">
-<figcaption>AI 生成的原理示意图：青色点表示用于拟合平面的深度采样，橙色射线与平面相交得到中心及两侧参考位置，三处坐标轴共享方向。图中几何关系用于辅助理解，不是实测点云或定位结果。</figcaption>
+<img src="/assets/projects/tray-pose/plane-intersection-diagram.png" alt="四边平面法原理示意图：相机光心发出三条像素射线，与框内腐蚀采样拟合出的深度平面相交于 left、tray、right，三处共享 X(TL→TR)、Y(Z×X)、Z(法向朝相机) 旋转轴" loading="lazy" width="1600" height="900" style="width:100%;height:auto">
+<figcaption>四边平面法原理示意图：在 2D 四边形内腐蚀区域采样深度并用 RANSAC 剔除离群点拟合平面 n·P + d = 0，由相机光心发出的三条射线求交得到 left、tray、right 三个 3D 原点，三处共享同一组右手正交旋转轴。</figcaption>
 </figure>
 
 ### 三个位姿共享一组旋转轴
