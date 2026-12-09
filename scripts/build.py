@@ -149,22 +149,29 @@ def sidebar():
 
 
 def listing_tools():
-    chevron = '<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'
-    items = ''.join(
-        f'<button type="button" class="category-menu-item" role="menuitemradio" data-category="{esc(category)}" aria-checked="false">'
-        f'<span>{esc(category)}</span><span class="category-menu-count">{count:02d}</span></button>'
-        for category, count in CATEGORIES.items()
-    )
     return (
         f'<div class="list-tools"><div class="filters" role="group" aria-label="按分类筛选">'
-        f'<button type="button" class="filter" data-category="全部" aria-pressed="true">全部</button>'
-        f'<div class="category-dropdown" data-category-dropdown>'
-        f'<button type="button" class="filter category-trigger" data-category-trigger aria-haspopup="menu" aria-expanded="false" aria-pressed="false">'
-        f'<span data-category-label>分类</span>{chevron}</button>'
-        f'<div class="category-menu" role="menu" data-category-menu hidden>{items}</div>'
-        f'</div></div>'
+        f'<button type="button" class="filter" data-view-all aria-pressed="true">全部</button>'
+        f'<button type="button" class="filter" data-view-categories aria-pressed="false">分类</button>'
+        f'</div>'
         f'<label class="search-box">{SEARCH_ICON}<input type="search" data-search aria-label="搜索文章" placeholder="搜索文章…" autocomplete="off"></label></div>'
         f'<noscript><p class="noscript-notice">文章可直接阅读；搜索与筛选需要启用 JavaScript。</p></noscript>'
+    )
+
+
+def category_panels():
+    cards = ''.join(
+        f'<button type="button" class="category-card" data-category="{esc(name)}">'
+        f'<span class="category-card-title">{esc(name)}</span>'
+        f'<span class="category-card-meta">{count} 篇文章</span></button>'
+        for name, count in CATEGORIES.items()
+    )
+    return (
+        f'<div class="category-grid" data-category-grid hidden>{cards}</div>'
+        f'<div class="category-bar" data-category-bar hidden>'
+        f'<span>当前分类：<strong data-active-category></strong></span>'
+        f'<button type="button" class="category-back" data-back-categories>返回分类</button>'
+        f'</div>'
     )
 
 
@@ -175,7 +182,7 @@ def empty_state():
 def home():
     return page('你好，我是 ' + CONFIG['author'], f'''<main id="main" class="wrap personal-home">
 <section class="intro-hero" aria-labelledby="intro-title"><div class="intro-copy"><div class="eyebrow">A LITTLE INTRODUCTION</div><h1 id="intro-title">你好，我是<br><em>{esc(CONFIG['author'])}。</em></h1><p class="intro-description">这里记录我的学习、创作与日常。</p><p class="intro-welcome">欢迎来到我的个人小站。</p></div><div class="intro-portrait" aria-hidden="true"><div class="intro-orbit"><span>w.</span></div><span class="intro-portrait-caption">a space of my own.</span></div></section>
-<div class="content-layout"><section id="articles" aria-label="全部文章"><div class="section-head list-heading"><h2>最近的记录 <span>Latest notes</span></h2><span class="caption" data-result-count aria-live="polite">{len(POSTS)} 篇文章</span></div>{listing_tools()}{''.join(card(post) for post in POSTS)}{empty_state()}</section>{sidebar()}</div>
+<div class="content-layout"><section id="articles" aria-label="全部文章"><div class="section-head list-heading"><h2>最近的记录 <span>Latest notes</span></h2><span class="caption" data-result-count aria-live="polite">{len(POSTS)} 篇文章</span></div>{listing_tools()}{category_panels()}{''.join(card(post) for post in POSTS)}{empty_state()}</section>{sidebar()}</div>
 </main>''', active='首页', description=f"你好，我是 {CONFIG['author']}。这里记录我的学习、创作与日常。")
 
 
@@ -183,7 +190,7 @@ def notes():
     featured = next((post for post in POSTS if post['featured']), POSTS[0])
     return page('文章与笔记', f'''<main id="main" class="wrap"><section class="hero"><div><div class="eyebrow">NOTES ON LEARNING & LIVING</div><h1>在这里，留下一点<br><em>思考的痕迹。</em></h1><p class="hero-description">{esc(CONFIG['description'])}</p><div class="hero-signature"><span class="avatar" aria-hidden="true">w.</span><span>{esc(CONFIG['author'])} 的个人博客</span></div></div><div class="hero-art">{HERO_ART}</div></section>
 <section aria-label="置顶文章"><div class="section-head"><h2>值得停留</h2><span class="caption">FEATURED NOTE</span></div><a class="feature" href="{url(featured['path'])}"><div class="feature-copy">{post_meta(featured)}<h2>{esc(featured['title'])}</h2><p>{esc(featured['summary'])}</p><span class="read-label">读这篇文章</span></div><div class="feature-art">{BOOK_ART}</div></a></section>
-<div class="content-layout"><section id="articles" aria-label="全部文章"><div class="section-head list-heading"><h2>最近的记录 <span>Latest notes</span></h2><span class="caption" data-result-count aria-live="polite">{len(POSTS)} 篇文章</span></div>{listing_tools()}{''.join(card(post) for post in POSTS)}{empty_state()}</section>{sidebar()}</div></main>''', path='notes/')
+<div class="content-layout"><section id="articles" aria-label="全部文章"><div class="section-head list-heading"><h2>最近的记录 <span>Latest notes</span></h2><span class="caption" data-result-count aria-live="polite">{len(POSTS)} 篇文章</span></div>{listing_tools()}{category_panels()}{''.join(card(post) for post in POSTS)}{empty_state()}</section>{sidebar()}</div></main>''', path='notes/')
 
 
 def archive():

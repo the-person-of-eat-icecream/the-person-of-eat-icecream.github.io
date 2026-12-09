@@ -16,73 +16,108 @@
   });
 
   const search = document.querySelector('[data-search]');
-  const filters = [...document.querySelectorAll('[data-category]')];
+  const allBtn = document.querySelector('[data-view-all]');
+  const categoriesBtn = document.querySelector('[data-view-categories]');
+  const categoryGrid = document.querySelector('[data-category-grid]');
+  const categoryBar = document.querySelector('[data-category-bar]');
+  const activeCategoryEl = document.querySelector('[data-active-category]');
+  const backCategoriesBtn = document.querySelector('[data-back-categories]');
+  const categoryCards = [...document.querySelectorAll('.category-card[data-category]')];
   const cards = [...document.querySelectorAll('[data-post]')];
-  const dropdown = document.querySelector('[data-category-dropdown]');
-  const trigger = document.querySelector('[data-category-trigger]');
-  const triggerLabel = document.querySelector('[data-category-label]');
-  const menu = document.querySelector('[data-category-menu]');
-  const setMenuOpen = open => {
-    if (!trigger || !menu) return;
-    trigger.setAttribute('aria-expanded', String(open));
-    menu.hidden = !open;
+  const count = document.querySelector('[data-result-count]');
+  const empty = document.querySelector('[data-empty]');
+
+  const params = new URLSearchParams(location.search);
+  const initialCat = params.get('category');
+  let mode = 'all'; // 'all' | 'categories' | 'category'
+  let category = '全部';
+  if (initialCat && categoryCards.some(btn => btn.dataset.category === initialCat)) {
+    mode = 'category';
+    category = initialCat;
+  } else if (params.get('view') === 'categories') {
+    mode = 'categories';
+  }
+
+  const syncUrl = () => {
+    const url = new URL(location.href);
+    url.searchParams.delete('category');
+    url.searchParams.delete('view');
+    if (mode === 'categories') url.searchParams.set('view', 'categories');
+    else if (mode === 'category') url.searchParams.set('category', category);
+    history.replaceState(null, '', url);
   };
-  let category = new URLSearchParams(location.search).get('category') || '全部';
-  if (!filters.some(button => button.dataset.category === category)) category = '全部';
-  const filterPosts = () => {
+
+  const renderList = () => {
+    if (allBtn) allBtn.setAttribute('aria-pressed', String(mode === 'all'));
+    if (categoriesBtn) categoriesBtn.setAttribute('aria-pressed', String(mode !== 'all'));
+
+    if (mode === 'categories') {
+      if (categoryGrid) categoryGrid.hidden = false;
+      if (categoryBar) categoryBar.hidden = true;
+      cards.forEach(card => { card.hidden = true; });
+      if (empty) empty.hidden = true;
+      if (count) count.textContent = `${categoryCards.length} 个分类`;
+      return;
+    }
+
+    if (categoryGrid) categoryGrid.hidden = true;
+    if (categoryBar) categoryBar.hidden = mode !== 'category';
+    if (activeCategoryEl && mode === 'category') activeCategoryEl.textContent = category;
+
     const query = (search?.value || '').trim().toLocaleLowerCase();
     let visible = 0;
     cards.forEach(card => {
-      const matches = (category === '全部' || card.dataset.postCategory === category)
+      const matches = (mode === 'all' || card.dataset.postCategory === category)
         && card.dataset.search.toLocaleLowerCase().includes(query);
       card.hidden = !matches;
       visible += Number(matches);
     });
-    filters.forEach(button => {
-      const active = button.dataset.category === category;
-      if (button.classList.contains('category-menu-item')) {
-        button.setAttribute('aria-checked', String(active));
-      } else {
-        button.setAttribute('aria-pressed', String(active));
-      }
-    });
-    if (trigger && triggerLabel) {
-      const inCategory = category !== '全部';
-      trigger.setAttribute('aria-pressed', String(inCategory));
-      triggerLabel.textContent = inCategory ? `分类 · ${category}` : '分类';
-    }
-    const count = document.querySelector('[data-result-count]');
     if (count) count.textContent = `${visible} 篇文章`;
-    const empty = document.querySelector('[data-empty]');
     if (empty) empty.hidden = visible !== 0;
   };
-  trigger?.addEventListener('click', () => {
-    setMenuOpen(menu.hidden);
-  });
-  document.addEventListener('click', event => {
-    if (dropdown && !dropdown.contains(event.target)) setMenuOpen(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') setMenuOpen(false);
-  });
-  search?.addEventListener('input', filterPosts);
-  filters.forEach(button => button.addEventListener('click', () => {
-    category = button.dataset.category;
-    const url = new URL(location.href);
-    if (category === '全部') url.searchParams.delete('category');
-    else url.searchParams.set('category', category);
-    history.replaceState(null, '', url);
-    setMenuOpen(false);
-    filterPosts();
-  }));
-  if (cards.length) filterPosts();
-  document.querySelector('[data-reset-search]')?.addEventListener('click', () => {
-    search.value = '';
+
+  allBtn?.addEventListener('click', () => {
+    mode = 'all';
     category = '全部';
-    history.replaceState(null, '', location.pathname);
-    setMenuOpen(false);
-    filterPosts();
-    search.focus();
+    syncUrl();
+    renderList();
+  });
+  categoriesBtn?.addEventListener('click', () => {
+    mode = 'categories';
+    category = '全部';
+    if (search) search.value = '';
+    syncUrl();
+    renderList();
+  });
+  backCategoriesBtn?.addEventListener('click', () => {
+    mode = 'categories';
+    category = '全部';
+    if (search) search.value = '';
+    syncUrl();
+    renderList();
+  });
+  categoryCards.forEach(btn => btn.addEventListener('click', () => {
+    mode = 'category';
+    category = btn.dataset.category;
+    syncUrl();
+    renderList();
+  }));
+  search?.addEventListener('input', () => {
+    if (mode === 'categories' && search.value.trim()) {
+      mode = 'all';
+      category = '全部';
+      syncUrl();
+    }
+    renderList();
+  });
+  if (cards.length) renderList();
+  document.querySelector('[data-reset-search]')?.addEventListener('click', () => {
+    if (search) search.value = '';
+    mode = 'all';
+    category = '全部';
+    syncUrl();
+    renderList();
+    search?.focus();
   });
 
   const progress = document.querySelector('[data-reading-progress]');

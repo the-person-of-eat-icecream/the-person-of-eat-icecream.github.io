@@ -41,13 +41,14 @@ body.blog-page d-article figcaption a,body.blog-page d-article .figcaption a{col
 body.blog-page d-article figcaption b,body.blog-page d-article figcaption strong{color:var(--ink)}
 body.blog-page d-article table th,body.blog-page d-article table td{color:var(--ink);border-bottom-color:var(--line)}
 body.blog-page d-article table thead{border-bottom-color:var(--line)}
-.category-dropdown{position:relative;display:inline-flex;align-items:center}
 .filters{align-items:center}
-.category-trigger{display:inline-flex;align-items:center;gap:5px}
-.category-trigger .chevron{width:13px;height:13px;transition:transform .16s ease}
-.category-trigger[aria-expanded=true] .chevron{transform:rotate(180deg)}
-.category-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:156px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.08);z-index:20;display:flex;flex-direction:column;gap:2px}
-:root[data-theme=dark] .category-menu{box-shadow:0 10px 28px rgba(0,0,0,.35)}
-.category-menu-item{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:7px 11px;border:0;border-radius:4px;background:transparent;color:var(--ink);font-size:13px;text-align:left}
-.category-menu-item:hover,.category-menu-item[aria-checked=true]{background:var(--soft);color:var(--accent)}
-.category-menu-count{font:12px Georgia,serif;color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:28px 0 12px}
+.category-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;padding:24px 26px;background:var(--soft);border:1px solid var(--line);border-radius:4px;text-align:left;transition:border-color .18s ease}
+.category-card:hover{border-color:var(--accent)}
+.category-card-title{font:500 22px/1.4 var(--serif);color:var(--ink)}
+.category-card:hover .category-card-title{color:var(--accent)}
+.category-card-meta{font-size:13px;color:var(--muted)}
+.category-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 4px;font-size:13px;color:var(--muted)}
+.category-bar strong{color:var(--ink);font-weight:600}
+.category-back{background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 2px;color:var(--accent);font-size:13px}
+@media(max-width:640px){.category-grid{grid-template-columns:1fr}}
