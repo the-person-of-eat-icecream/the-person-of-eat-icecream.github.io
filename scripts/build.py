@@ -130,7 +130,7 @@ def page(title, content, active="文章", path="", description=None, post=None):
 <title>{esc(full_title)}</title><meta name="description" content="{esc(description)}"><meta name="author" content="{esc(CONFIG['author'])}">
 <meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="{'article' if post else 'website'}"><meta property="og:url" content="{esc(canonical)}"><meta property="og:locale" content="zh_CN">
 <link rel="canonical" href="{esc(canonical)}"><link rel="icon" type="image/svg+xml" href="{asset_url('assets/favicon.svg')}"><link rel="alternate" type="application/rss+xml" title="{esc(CONFIG['title'])}" href="{url('feed.xml')}">
-<script>{THEME_INIT}</script><link rel="stylesheet" href="{asset_url('assets/style.css')}">{extra}<script src="{url('assets/app.js')}" defer></script></head>
+<script>{THEME_INIT}</script><link rel="stylesheet" href="{asset_url('assets/style.css')}">{extra}<script src="{asset_url('assets/app.js')}" defer></script></head>
 <body class="blog-page">{header(active)}{content}{footer()}</body></html>'''
 
 
@@ -143,13 +143,28 @@ def card(post):
 
 
 def sidebar():
-    categories = ''.join(f'<a class="category-link" href="{url("notes/")}?category={quote(name)}#articles"><span>{esc(name)}</span><span>{count:02d}</span></a>' for name, count in CATEGORIES.items())
+    categories = ''.join(f'<a class="category-link" href="{url()}?category={quote(name)}#articles"><span>{esc(name)}</span><span>{count:02d}</span></a>' for name, count in CATEGORIES.items())
     return f'''<aside class="sidebar" aria-label="博客信息"><section class="sidebar-section"><div class="profile-avatar" aria-hidden="true">w.</div><h3 class="profile-name">{esc(CONFIG['author'])}</h3><p>保持好奇，慢慢记录。<br>关于学习、创造与日常。</p><a class="text-link" href="{url('about/')}">多了解一点</a></section><section class="sidebar-section"><h3>写作分类</h3>{categories}</section><section class="sidebar-section"><p class="small-label">A NOTE TO SELF</p><p class="sidebar-note">不必等想清楚了，<br>才开始写下来。</p><p>这个博客，从一点点记录开始。</p></section></aside>'''
 
 
 def listing_tools():
-    filters = ''.join(f'<button class="filter" data-category="{esc(category)}" aria-pressed="{str(category == "全部").lower()}">{esc(category)}</button>' for category in ['全部', *CATEGORIES])
-    return f'''<div class="list-tools"><div class="filters" role="group" aria-label="按分类筛选">{filters}</div><label class="search-box">{SEARCH_ICON}<input type="search" data-search aria-label="搜索文章" placeholder="搜索文章…" autocomplete="off"></label></div><noscript><p class="noscript-notice">文章可直接阅读；搜索与筛选需要启用 JavaScript。</p></noscript>'''
+    chevron = '<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'
+    items = ''.join(
+        f'<button type="button" class="category-menu-item" role="menuitemradio" data-category="{esc(category)}" aria-checked="false">'
+        f'<span>{esc(category)}</span><span class="category-menu-count">{count:02d}</span></button>'
+        for category, count in CATEGORIES.items()
+    )
+    return (
+        f'<div class="list-tools"><div class="filters" role="group" aria-label="按分类筛选">'
+        f'<button type="button" class="filter" data-category="全部" aria-pressed="true">全部</button>'
+        f'<div class="category-dropdown" data-category-dropdown>'
+        f'<button type="button" class="filter category-trigger" data-category-trigger aria-haspopup="menu" aria-expanded="false" aria-pressed="false">'
+        f'<span data-category-label>分类</span>{chevron}</button>'
+        f'<div class="category-menu" role="menu" data-category-menu hidden>{items}</div>'
+        f'</div></div>'
+        f'<label class="search-box">{SEARCH_ICON}<input type="search" data-search aria-label="搜索文章" placeholder="搜索文章…" autocomplete="off"></label></div>'
+        f'<noscript><p class="noscript-notice">文章可直接阅读；搜索与筛选需要启用 JavaScript。</p></noscript>'
+    )
 
 
 def empty_state():

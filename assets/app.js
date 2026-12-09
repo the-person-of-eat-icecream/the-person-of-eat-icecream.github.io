@@ -18,6 +18,15 @@
   const search = document.querySelector('[data-search]');
   const filters = [...document.querySelectorAll('[data-category]')];
   const cards = [...document.querySelectorAll('[data-post]')];
+  const dropdown = document.querySelector('[data-category-dropdown]');
+  const trigger = document.querySelector('[data-category-trigger]');
+  const triggerLabel = document.querySelector('[data-category-label]');
+  const menu = document.querySelector('[data-category-menu]');
+  const setMenuOpen = open => {
+    if (!trigger || !menu) return;
+    trigger.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  };
   let category = new URLSearchParams(location.search).get('category') || '全部';
   if (!filters.some(button => button.dataset.category === category)) category = '全部';
   const filterPosts = () => {
@@ -30,13 +39,32 @@
       visible += Number(matches);
     });
     filters.forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.category === category));
+      const active = button.dataset.category === category;
+      if (button.classList.contains('category-menu-item')) {
+        button.setAttribute('aria-checked', String(active));
+      } else {
+        button.setAttribute('aria-pressed', String(active));
+      }
     });
+    if (trigger && triggerLabel) {
+      const inCategory = category !== '全部';
+      trigger.setAttribute('aria-pressed', String(inCategory));
+      triggerLabel.textContent = inCategory ? `分类 · ${category}` : '分类';
+    }
     const count = document.querySelector('[data-result-count]');
     if (count) count.textContent = `${visible} 篇文章`;
     const empty = document.querySelector('[data-empty]');
     if (empty) empty.hidden = visible !== 0;
   };
+  trigger?.addEventListener('click', () => {
+    setMenuOpen(menu.hidden);
+  });
+  document.addEventListener('click', event => {
+    if (dropdown && !dropdown.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
   search?.addEventListener('input', filterPosts);
   filters.forEach(button => button.addEventListener('click', () => {
     category = button.dataset.category;
@@ -44,6 +72,7 @@
     if (category === '全部') url.searchParams.delete('category');
     else url.searchParams.set('category', category);
     history.replaceState(null, '', url);
+    setMenuOpen(false);
     filterPosts();
   }));
   if (cards.length) filterPosts();
@@ -51,6 +80,7 @@
     search.value = '';
     category = '全部';
     history.replaceState(null, '', location.pathname);
+    setMenuOpen(false);
     filterPosts();
     search.focus();
   });
