@@ -158,9 +158,8 @@ def empty_state():
 
 def home():
     return page('你好，我是 ' + CONFIG['author'], f'''<main id="main" class="wrap personal-home">
-<section class="intro-hero" aria-labelledby="intro-title"><div class="intro-copy"><div class="eyebrow">A LITTLE INTRODUCTION</div><h1 id="intro-title">你好，我是<br><em>{esc(CONFIG['author'])}。</em></h1><p class="intro-description">这里记录我的学习、创作与日常。</p><p class="intro-welcome">欢迎来到我的个人小站。</p><div class="intro-actions"><a class="intro-primary" href="{url('notes/')}">读我的文章</a></div></div><div class="intro-portrait" aria-hidden="true"><div class="intro-orbit"><span>w.</span></div><span class="intro-portrait-caption">a space of my own.</span></div></section>
-<section class="intro-about" aria-labelledby="intro-about-title"><div><div class="eyebrow">ABOUT THIS SPACE</div><h2 id="intro-about-title">一点介绍，<br>一些正在生长的记录。</h2></div><div class="intro-about-copy"><p>你好，我是 {esc(CONFIG['author'])}。这里记录我的学习、创作与日常。</p><p>这个小站用来存放文字、想法，以及动手实践的过程。希望每一次记录，都能让思考变得更清晰一点。</p><a class="text-link" href="{url('about/')}">更多关于我</a></div></section>
-<div class="intro-links"><section class="intro-link-card"><span class="eyebrow">WRITING</span><h2>文字与笔记</h2><p>把学习中的发现、实践的过程和日常随想，慢慢写下来。</p><a class="text-link" href="{url('notes/')}">浏览文章</a></section><section class="intro-link-card"><span class="eyebrow">SUBSCRIBE</span><h2>订阅更新</h2><p>可以通过 RSS 订阅，在新文章发布时收到更新。</p><div class="intro-social"><a class="text-link" href="{url('feed.xml')}">RSS 订阅</a></div></section></div>
+<section class="intro-hero" aria-labelledby="intro-title"><div class="intro-copy"><div class="eyebrow">A LITTLE INTRODUCTION</div><h1 id="intro-title">你好，我是<br><em>{esc(CONFIG['author'])}。</em></h1><p class="intro-description">这里记录我的学习、创作与日常。</p><p class="intro-welcome">欢迎来到我的个人小站。</p></div><div class="intro-portrait" aria-hidden="true"><div class="intro-orbit"><span>w.</span></div><span class="intro-portrait-caption">a space of my own.</span></div></section>
+<div class="content-layout"><section id="articles" aria-label="全部文章"><div class="section-head list-heading"><h2>最近的记录 <span>Latest notes</span></h2><span class="caption" data-result-count aria-live="polite">{len(POSTS)} 篇文章</span></div>{listing_tools()}{''.join(card(post) for post in POSTS)}{empty_state()}</section>{sidebar()}</div>
 </main>''', active='首页', description=f"你好，我是 {CONFIG['author']}。这里记录我的学习、创作与日常。")
 
 

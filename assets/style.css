@@ -10,7 +10,7 @@
 .toc .toc-list ul{list-style:none;padding:0;margin:0}.toc .toc-list li{margin:0}.footer-links a{color:var(--muted)}body.blog-page .footer-links a:hover{color:var(--accent)}
 
 /* Personal introduction on the home page. */
-.intro-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:90px;align-items:center;padding:86px 0 80px}
+.intro-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:90px;align-items:center;padding:54px 0 48px}
 .intro-copy h1{font:500 clamp(40px,5vw,62px)/1.45 var(--serif);letter-spacing:-.035em;margin:20px 0 24px;overflow-wrap:anywhere}
 .intro-copy h1 em{font-style:normal;color:var(--accent)}
 .intro-description{font-size:19px;line-height:1.9;margin:0 0 8px;color:var(--ink)}
