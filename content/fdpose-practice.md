@@ -1,5 +1,5 @@
 ---
-title: FoundationPose 位姿实践
+title: FoundationPose 位姿
 date: 2026-11-30
 category: 视觉感知
 summary: 记录我对 FoundationPose 的架构梳理与工程实践：拆解统一有模型/无模型的算法网络架构与机器人分层服务架构，在 Orin 上与 WAPR 同台测试，并用示教关系计算双臂抓取目标。
