@@ -44,11 +44,6 @@ FoundationPose 是 NVIDIA 发表在 CVPR 2024（Highlight）的工作，统一�
 
 两条结果先看平移：三个方向的差异都在 10 mm 以内，考虑到这是两种完全不同的方法、不同的渲染管线，这个一致性其实相当不错——两者都收敛到了托盘附近正确的位置上。
 
-<figure>
-<img src="/assets/projects/fdpose/tray-pose.jpg" alt="FoundationPose 对自采泡沫托盘的 6D 位姿估计结果，绿色三维包围框与托盘外边缘对齐，中心标出红绿蓝三轴坐标系" loading="lazy" width="940" height="600" style="width:100%;max-width:940px;height:auto;display:block;margin-inline:auto">
-<figcaption>FoundationPose 对同一帧自采泡沫托盘的 6D 位姿估计结果：绿色三维包围框贴合托盘外边缘，中心三色轴线表示估计出的物体坐标系朝向。</figcaption>
-</figure>
-
 耗时差距则大得多：同为 TensorRT 后端，FoundationPose 比 WAPR 慢了一个数量级。原因不难理解：神经隐式表示的新视角渲染本身就是一笔不小的开销，WAPR 直接拿现成的 CAD 模型渲染，天生就快。作为参照，同一台设备上 WAPR 现场生成检测框和掩码的完整流程（31 个候选）合计约 8.5 s——也就是说，**一次 FoundationPose 的位姿估计，大致相当于 WAPR 从检测到位姿的整套流程**。
 
 当然要说明边界：这是单场景、单帧的初步对比，没有真实位姿真值，耗时统计口径也以各自日志为准。它说明的是量级差异，不是精确排名。详细的对比实验（更多物体、跟踪模式、精度统计）我会在后面的记录里补上。
@@ -70,6 +65,11 @@ RGB-D 相机
 ```
 
 职责切分是刻意做的：FDPose 服务只负责 mesh 管理和物体位姿估计两件事。上层先通过服务接口加载物体 mesh（一个典型调用就是"把这几个物体的 mesh 加载进来"），再请求位姿估计；示教关系、任务顺序和机械臂运动都不放在服务里。服务端本身也只使用当前请求中的 RGB、depth 和 mask，每次调用独立执行一次估计，不在服务里积累跨请求的状态——出了问题，每次调用的输入输出都是可复现的。
+
+<figure>
+<img src="/assets/projects/fdpose/box-pose.jpg" alt="FoundationPose 对桌面药盒的 6D 位姿估计结果，绿色三维包围框贴合盒体边缘，红绿蓝三轴标出物体坐标系" loading="lazy" width="820" height="540" style="width:100%;max-width:820px;height:auto;display:block;margin-inline:auto">
+<figcaption>FoundationPose 实测 6D 位姿估计结果：绿色三维包围框贴合桌面盒体边缘，三色轴线表示估计出的物体坐标系（T_camera_object）。</figcaption>
+</figure>
 
 坐标系约定统一为 **T_A_B 表示"坐标系 B 到坐标系 A 的变换"**。位姿服务返回的 T_camera_object 要进机器人基座系，走的是标定链路：
 
