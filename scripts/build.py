@@ -101,13 +101,11 @@ for _post in POSTS:
 THEME_INIT = """try{document.documentElement.dataset.theme=localStorage.getItem('quiet-notes-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme='light'}"""
 SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>'
 THEME_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 13A8 8 0 0 1 11 4a8.5 8.5 0 1 0 9 9Z"/></svg>'
-HERO_ART = '<svg viewBox="0 0 270 220" fill="none" aria-hidden="true"><circle cx="135" cy="105" r="75" stroke="currentColor" stroke-opacity=".12"/><circle cx="135" cy="105" r="56" stroke="currentColor" stroke-opacity=".15"/><path d="M17 155C50 155 59 61 98 61s21 117 65 117 50-106 90-106" stroke="currentColor" stroke-width="1.3"/><path d="M17 171C58 171 62 80 101 80s24 115 65 115 49-108 88-108" stroke="currentColor" stroke-opacity=".45"/><path d="M17 140C50 140 57 43 96 43s25 115 65 115 49-106 93-106" stroke="currentColor" stroke-opacity=".25"/><circle cx="98" cy="61" r="4" fill="currentColor"/><path d="M214 25v18m-9-9h18" stroke="currentColor" stroke-opacity=".45"/><path d="M28 196h65" stroke="currentColor" stroke-opacity=".25"/><text x="164" y="215" fill="currentColor" fill-opacity=".5" font-family="Georgia, serif" font-size="11" font-style="italic">a moment to think.</text></svg>'
-BOOK_ART = '<svg viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="74" stroke="currentColor" stroke-opacity=".12"/><path d="M45 66c20-7 38-5 55 6 17-11 35-13 55-6v80c-20-7-38-5-55 6-17-11-35-13-55-6Z" stroke="currentColor" stroke-width="1.4"/><path d="M100 72v80M58 83c10-2 19-1 29 4m-29 10c10-2 19-1 29 4m-29 10c10-2 19-1 29 4m26-28c9-5 18-6 29-4m-29 18c9-5 18-6 29-4m-29 18c9-5 18-6 29-4" stroke="currentColor" stroke-opacity=".5"/><path d="M146 36v16m-8-8h16" stroke="currentColor" stroke-opacity=".5"/></svg>'
 
 
 def header(active):
     nav = "".join(f'<a href="{url(path)}"' + (' aria-current="page"' if active == name else '') + f'>{name}</a>'
-                  for name, path in [("首页", ""), ("文章", "notes/"), ("归档", "archive/"), ("关于", "about/")])
+                  for name, path in [("首页", ""), ("关于", "about/")])
     return f'''<a class="skip-link" href="#main">跳转到正文</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="{url()}" aria-label="{esc(CONFIG['title'])}首页"><span class="brand-monogram">{esc(CONFIG['title'])}</span></a>
@@ -119,7 +117,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap footer-inner"><div>© {max(post['date_obj'].year for post in POSTS)} {esc(CONFIG['author'])} <span class="footer-note"> · 记录，让想法慢慢生长。</span></div><div class="footer-links"><a href="{url('feed.xml')}">RSS 订阅</a><a href="https://huggingface.co/spaces/lvwerra/distill-blog-template">基于 Distill</a></div></div></footer>'''
 
 
-def page(title, content, active="文章", path="", description=None, post=None):
+def page(title, content, active="首页", path="", description=None, post=None):
     description = description or CONFIG["description"]
     full_title = CONFIG["title"] if not title else f"{title} · {CONFIG['title']}"
     extra = ''
@@ -185,20 +183,6 @@ def home():
 </main>''', active='首页', description=f"你好，我是 {CONFIG['author']}。这里记录我的学习、创作与日常。")
 
 
-def notes():
-    featured = next((post for post in POSTS if post['featured']), POSTS[0])
-    return page('文章与笔记', f'''<main id="main" class="wrap"><section class="hero"><div><div class="eyebrow">NOTES ON LEARNING & LIVING</div><h1>在这里，留下一点<br><em>思考的痕迹。</em></h1><p class="hero-description">{esc(CONFIG['description'])}</p><div class="hero-signature"><span class="avatar" aria-hidden="true">w.</span><span>{esc(CONFIG['author'])} 的个人博客</span></div></div><div class="hero-art">{HERO_ART}</div></section>
-<section aria-label="置顶文章"><div class="section-head"><h2>值得停留</h2><span class="caption">FEATURED NOTE</span></div><a class="feature" href="{url(featured['path'])}"><div class="feature-copy">{post_meta(featured)}<h2>{esc(featured['title'])}</h2><p>{esc(featured['summary'])}</p><span class="read-label">读这篇文章</span></div><div class="feature-art">{BOOK_ART}</div></a></section>
-<div class="content-layout"><section id="articles" aria-label="全部文章"><div class="section-head list-heading"><h2>最近的记录 <span>Latest notes</span></h2><span class="caption" data-result-count aria-live="polite">{len(POSTS)} 篇文章</span></div>{listing_tools()}{category_panels()}{''.join(card(post) for post in POSTS)}{empty_state()}</section>{sidebar()}</div></main>''', path='notes/')
-
-
-def archive():
-    groups = []
-    for year in sorted({post['date_obj'].year for post in POSTS}, reverse=True):
-        groups.append(f'<h2 class="archive-year">{year}</h2>' + ''.join(card(post) for post in POSTS if post['date_obj'].year == year))
-    return page('文章归档', f'''<main id="main" class="wrap"><div class="page-intro"><div class="eyebrow">THE ARCHIVE</div><h1>慢慢积累的文字。</h1><p>把每一次思考，放回它发生的时间里。共 {len(POSTS)} 篇记录。</p></div><div class="content-layout archive-layout"><section aria-label="按年归档的文章">{''.join(groups)}</section>{sidebar()}</div></main>''', active='归档', path='archive/')
-
-
 def about():
     paragraphs = ''.join(f'<p>{esc(paragraph)}</p>' for paragraph in CONFIG['about'])
     return page('关于我', f'''<main id="main" class="wrap"><div class="page-intro"><div class="eyebrow">A LITTLE ABOUT ME</div><h1>关于我，也关于这里。</h1><p>屏幕的另一边，很高兴与你相遇。</p></div><div class="about-body">{paragraphs}<div class="about-card"><strong>关于这个小站</strong><p>用一个简单的名字，记录学习、创作与日常。</p></div></div></main>''', active='关于', path='about/')
@@ -211,7 +195,7 @@ def article(post, index):
     next_link = '' if not next_post else f'<div class="article-next"><span>接着读一篇</span><a href="{url(next_post["path"])}">{esc(next_post["title"])}</a></div>'
     toc = f'<details class="toc" open><summary>本文目录</summary>{post["toc"]}</details>' if '<li>' in post['toc'] else ''
     return page(post['title'], f'''<div class="article-progress" data-reading-progress aria-hidden="true"></div>
-<d-front-matter><script type="text/json">{frontmatter}</script></d-front-matter><main id="main" class="wrap article-main"><div class="article-top"><a class="back-link" href="{url('notes/')}#articles">返回文章列表</a><d-title><div class="eyebrow">{esc(post['category'])} · NOTE</div><h1>{esc(post['title'])}</h1><p>{esc(post['summary'])}</p></d-title><d-byline hidden></d-byline><div class="article-meta"><span>{esc(CONFIG['author'])}</span><time datetime="{post['date']}">{post['date'].replace('-', '.')}</time><span>约 {post['minutes']} 分钟阅读</span></div></div><div class="reading-layout">{toc}<d-article>{post['html']}</d-article><d-appendix><d-footnote-list></d-footnote-list><d-citation-list></d-citation-list></d-appendix><div class="article-end">写下此刻，留给以后的自己。<br><a href="{url('feed.xml')}">RSS 订阅</a> · <a href="{url('archive/')}">更多文章</a></div>{next_link}</div></main>''', path=post['path'], description=post['summary'], post=post)
+<d-front-matter><script type="text/json">{frontmatter}</script></d-front-matter><main id="main" class="wrap article-main"><div class="article-top"><a class="back-link" href="{url()}#articles">返回文章列表</a><d-title><div class="eyebrow">{esc(post['category'])} · NOTE</div><h1>{esc(post['title'])}</h1><p>{esc(post['summary'])}</p></d-title><d-byline hidden></d-byline><div class="article-meta"><span>{esc(CONFIG['author'])}</span><time datetime="{post['date']}">{post['date'].replace('-', '.')}</time><span>约 {post['minutes']} 分钟阅读</span></div></div><div class="reading-layout">{toc}<d-article>{post['html']}</d-article><d-appendix><d-footnote-list></d-footnote-list><d-citation-list></d-citation-list></d-appendix><div class="article-end">写下此刻，留给以后的自己。<br><a href="{url('feed.xml')}">RSS 订阅</a> · <a href="{url()}#articles">更多文章</a></div>{next_link}</div></main>''', path=post['path'], description=post['summary'], post=post)
 
 
 def write(path, text):
@@ -238,8 +222,6 @@ def build():
     OUT.mkdir()
     shutil.copytree(ROOT / 'assets', OUT / 'assets')
     write('index.html', home())
-    write('notes/index.html', notes())
-    write('archive/index.html', archive())
     write('about/index.html', about())
     write('404.html', page('页面未找到', f'<main id="main" class="wrap not-found"><div class="eyebrow">PAGE NOT FOUND</div><h1>404</h1><p>这一页暂时没有文字。去其他地方看看吧。</p><a class="pill-link" href="{url()}">回到首页</a></main>', path='404.html'))
     for index, post in enumerate(POSTS):
@@ -248,13 +230,13 @@ def build():
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', ns)
     sitemap = ET.Element(f'{{{ns}}}urlset')
-    for path in ['', 'notes/', 'archive/', 'about/', *(post['path'] for post in POSTS)]:
+    for path in ['', 'about/', *(post['path'] for post in POSTS)]:
         entry = ET.SubElement(sitemap, f'{{{ns}}}url')
         ET.SubElement(entry, f'{{{ns}}}loc').text = absolute(path)
     write('sitemap.xml', '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(sitemap, encoding='unicode'))
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {absolute("sitemap.xml")}\n')
     write('.nojekyll', '')
-    print(f'Built {len(POSTS)} posts and 5 pages → {OUT}')
+    print(f'Built {len(POSTS)} posts and 3 pages → {OUT}')
 
 
 if __name__ == '__main__':
