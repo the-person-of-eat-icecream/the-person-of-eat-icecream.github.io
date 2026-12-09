@@ -1,7 +1,6 @@
 """Build the blog into dist/. Run from any working directory with Python 3.12+."""
 from __future__ import annotations
 
-from collections import Counter
 from datetime import date, datetime, time, timezone
 from email.utils import format_datetime
 from html import escape
@@ -95,7 +94,9 @@ def read_posts():
 
 
 POSTS = read_posts()
-CATEGORIES = Counter(post["category"] for post in POSTS)
+CATEGORIES = {name: 0 for name in CONFIG.get("categories", [])}
+for _post in POSTS:
+    CATEGORIES[_post["category"]] = CATEGORIES.get(_post["category"], 0) + 1
 
 THEME_INIT = """try{document.documentElement.dataset.theme=localStorage.getItem('quiet-notes-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme='light'}"""
 SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>'
