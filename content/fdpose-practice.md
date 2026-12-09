@@ -44,6 +44,11 @@ FoundationPose 是 NVIDIA 发表在 CVPR 2024（Highlight）的工作，统一�
 
 两条结果先看平移：三个方向的差异都在 10 mm 以内，考虑到这是两种完全不同的方法、不同的渲染管线，这个一致性其实相当不错——两者都收敛到了托盘附近正确的位置上。
 
+<figure>
+<img src="/assets/projects/fdpose/tray-pose.jpg" alt="FoundationPose 对自采泡沫托盘的 6D 位姿估计结果，绿色三维包围框与托盘外边缘对齐，中心标出红绿蓝三轴坐标系" loading="lazy" width="940" height="600" style="width:100%;max-width:940px;height:auto;display:block;margin-inline:auto">
+<figcaption>FoundationPose 对同一帧自采泡沫托盘的 6D 位姿估计结果：绿色三维包围框贴合托盘外边缘，中心三色轴线表示估计出的物体坐标系朝向。</figcaption>
+</figure>
+
 耗时差距则大得多：同为 TensorRT 后端，FoundationPose 比 WAPR 慢了一个数量级。原因不难理解：神经隐式表示的新视角渲染本身就是一笔不小的开销，WAPR 直接拿现成的 CAD 模型渲染，天生就快。作为参照，同一台设备上 WAPR 现场生成检测框和掩码的完整流程（31 个候选）合计约 8.5 s——也就是说，**一次 FoundationPose 的位姿估计，大致相当于 WAPR 从检测到位姿的整套流程**。
 
 当然要说明边界：这是单场景、单帧的初步对比，没有真实位姿真值，耗时统计口径也以各自日志为准。它说明的是量级差异，不是精确排名。详细的对比实验（更多物体、跟踪模式、精度统计）我会在后面的记录里补上。
