@@ -55,8 +55,8 @@ featured: false
 程序先自动搜索或按手动框裁剪出目标区域，用面积和旋转矩形长宽比筛出外轮廓，补全局部浅缺口后将轮廓点分给四条边分别拟合，再四线求交拿到四个角点，最后结合实测长宽与相机标定做 PnP 输出上口中心的 `tray2cam`。配置开启 `infer_missing_edge` 时，部分缺边场景也允许用三条观测边推算第四边。
 
 <figure>
-<img src="/assets/projects/transparent-tray/four-edge-result.jpg" alt="基础四边法在白色桌面透明托盘上的检测结果，红色自动裁剪框内绿色四边贴合托盘外缘，中心绘出红绿蓝位姿坐标轴" loading="lazy" width="1280" height="720" style="width:100%;height:auto">
-<figcaption>基础四边法（line_detect_big）在桌面单盘上的结果：红框为自动定位的裁剪区域，绿线为拟合出的四条外边，中心为 PnP 求解后的托盘坐标系。</figcaption>
+<img src="/assets/projects/transparent-tray/four-edge-result.jpg" alt="基础四边法在透明托盘上的检测可视化，红色自动裁剪框内绿色四边贴合托盘外缘，中心绘出红绿蓝位姿坐标轴" loading="lazy" width="760" height="545" style="width:100%;max-width:760px;height:auto;display:block;margin-inline:auto">
+<figcaption>基础四边法（line_detect_big）可视化示意：红框为自动定位的裁剪区域，绿线为拟合出的四条外边，中心为 PnP 求解后的托盘坐标系。</figcaption>
 </figure>
 
 它的局限在货架场景里很快暴露出来：托盘一摞叠在一起时，外轮廓往往和货架立柱或底座粘连，近侧边又被多层透明壁的重影干扰；更重要的是，单纯拟合出一个平面矩形，**无法判断它对应的是最上层还是整摞的投影**。
@@ -79,8 +79,8 @@ featured: false
 4. **分层回退与歧义拒绝**：如果全图轮廓与货架粘连过重，依次尝试局部主体轮廓、局部 Canny 边段回退和全 ROI 边线组合回退；全图回退会检查边缘支持、内外纹理和货架排除，遇到多组候选得分接近时直接拒绝输出。
 
 <figure>
-<img src="/assets/projects/transparent-tray/height-offset-result.jpg" alt="整摞三边与高度差法在货架叠盘场景下的检测结果，绿线为左右实测外沿，红线为整摞实测下边缘，橙线和黄点为推算出的顶层近侧边与四角，中心为顶层位姿坐标轴" loading="lazy" width="1280" height="720" style="width:100%;height:auto">
-<figcaption>三边高度差法（line_detect_height_offset）在货架叠盘场景下的结果：左右绿线与底部红线为实际观测边，橙色近侧边与 TL/TR/BL/BR 四个角点由物理尺寸和法向高度差推算，中心 C 为顶层位姿坐标系。</figcaption>
+<img src="/assets/projects/transparent-tray/height-offset-result.jpg" alt="整摞三边与高度差法在多层透明叠盘上的检测可视化，绿线为左右实测外沿，红线为整摞实测下边缘，橙线和黄点为推算出的顶层近侧边与四角，中心为顶层位姿坐标轴" loading="lazy" width="930" height="600" style="width:100%;max-width:930px;height:auto;display:block;margin-inline:auto">
+<figcaption>三边高度差法（line_detect_height_offset）可视化示意：左右绿线与整摞底部红线为实际观测边，橙色近侧边与 TL/TR/BL/BR 四个角点由物理尺寸和法向高度差推算，中心 C 为顶层位姿坐标系。</figcaption>
 </figure>
 
 ## 从三条直线到顶层 6D 位姿
@@ -106,8 +106,8 @@ featured: false
 下面这张桌面四宫格对比图可以直观看出三种方法的差异——同一个透明托盘，不同假设下得到的线和拒出条件完全不同：
 
 <figure>
-<img src="/assets/projects/transparent-tray/methods-comparison.jpg" alt="白色桌面同一帧透明托盘上三种边缘检测方法的四宫格对比：原图、基础四边法、叠盘顶面三边法和三边高度差法" loading="lazy" width="1280" height="780" style="width:100%;height:auto">
-<figcaption>白色桌面同帧对比：左上为原图，右上为 four_edge（四边拟合成功），左下为 stack_head_old（右边验证未通过主动拒出），右下为 height_offset（按三边加默认高度差推算，能看出参数与单盘物理尺寸不匹配时远侧角点会外伸）。</figcaption>
+<img src="/assets/projects/transparent-tray/methods-comparison.jpg" alt="同一帧透明托盘上三种边缘检测方法的四宫格对比：原图、基础四边法、叠盘顶面三边法和三边高度差法" loading="lazy" width="1240" height="928" style="width:100%;height:auto">
+<figcaption>同帧三种方法可视化对比：左上为输入，右上为 four_edge（四边拟合成功并输出位姿），左下为 stack_head_old（几何校验未通过主动拒出），右下为 height_offset（按默认 68 mm 叠盘高度差推算，能直观看到参数与单盘物理尺寸不匹配时远侧角点会外伸）。</figcaption>
 </figure>
 
 这张图其实顺手把**方法边界**也画出来了。写完这套代码后，我在文档和输出字段里特意保留了几条“反自欺”的约束：
