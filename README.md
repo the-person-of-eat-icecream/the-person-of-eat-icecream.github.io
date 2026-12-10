@@ -30,7 +30,7 @@ python3 -m http.server 8000 --directory dist --bind 127.0.0.1
 - `menus.main` 为导航菜单。
 - `baseURL` 为正式网址；GitHub Actions 构建时使用 Pages 返回的地址。
 
-关于页正文在 `content/about.md`。`assets/css/extended/custom.css` 仅调整中文字体、图片图注和表格等阅读细节，布局与主题颜色沿用 PaperMod。
+关于页正文在 `content/about.md`。`assets/css/extended/custom.css` 调整中文字体、图片图注和表格等阅读细节，并在宽屏文章页使用右侧吸附目录；窄屏保留正文上方的折叠目录。主题颜色沿用 PaperMod。
 
 ## 写新文章
 

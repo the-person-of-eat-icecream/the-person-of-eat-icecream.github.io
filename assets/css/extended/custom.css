@@ -5,6 +5,7 @@ body {
 }
 
 .post-content {
+    font-size: 17px;
     line-height: 1.9;
     overflow-wrap: anywhere;
 }
@@ -64,4 +65,58 @@ body {
 .empty-category {
     color: var(--secondary);
     padding: 24px 0;
+}
+
+.post-single > .toc {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.post-single > .toc .inner {
+    margin-inline: 20px;
+}
+
+.post-single > .toc li {
+    margin-block: 6px;
+}
+
+@media (min-width: 1180px) {
+    .main:has(> .post-single > .toc) {
+        max-width: 1080px;
+    }
+
+    .post-single:has(> .toc) {
+        display: grid;
+        grid-template-columns: minmax(0, 720px) minmax(0, 240px);
+        column-gap: 48px;
+        align-items: start;
+    }
+
+    .post-single > .post-header,
+    .post-single > .entry-cover,
+    .post-single > .post-content,
+    .post-single > .post-footer {
+        grid-column: 1;
+        min-width: 0;
+    }
+
+    .post-single > .post-header {
+        width: 100%;
+    }
+
+    .post-single > .toc {
+        grid-column: 2;
+        grid-row: 2 / span 3;
+        position: sticky;
+        top: 32px;
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        margin: 0;
+    }
+
+    .post-single > .post-content {
+        grid-row: 2;
+        margin-top: 0;
+    }
 }
