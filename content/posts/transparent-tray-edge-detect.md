@@ -21,6 +21,15 @@ summary: 记录我在透明吸塑托盘上的 6D 定位实践：在 3D 建模困
 
 既然几何先验是硬的，不如绕开深度图和神经网络，直接从单帧 RGB 图像里找最可靠的边缘直线，再通过投影几何与 PnP 恢复出相机坐标系下的位姿 `tray2cam`（以及机器人基座系下的 `tray2base`）。整个流程只依赖 OpenCV、NumPy 和 PyYAML，不需要深度学习权重，也不需要 GPU。
 
+## 整体架构
+
+整套方案按“共用边缘底座 → 三条场景检测支线 → 三维投影几何求解 → 双模式工程封装”四段拆解，算法核心不绑定 ROS，既支持离线单帧回放，也能直接挂接在线相机节点：
+
+<figure>
+<img src="/assets/projects/transparent-tray/architecture.png" alt="透明托盘边缘检测与 6D 位姿估计架构图，展示输入与共用边缘底座、三条场景检测支线、三维投影几何与 PnP 位姿求解、双模式运行态与过程留痕归档" loading="lazy" width="1600" height="920" style="width:100%;height:auto">
+<figcaption>透明托盘纯 RGB 边缘检测与 6D 位姿估计整体架构：共用预处理与 RANSAC+Huber 直线拟合底座支撑三条场景检测支线，汇入统一投影几何与 PnP 求解，并在工程层保留显式拒出与全过程归档。</figcaption>
+</figure>
+
 ## 共用的边缘底座：先把透明轮廓抠出来
 
 不管后面走哪一种几何求解，第一步都是把透明托盘微弱、易断的边缘从背景和内部纹理里提出来。项目里把这部分抽成了共用的 `preprocess_edges()` 和 `find_external_contours()`：
