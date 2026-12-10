@@ -64,7 +64,7 @@ DateFormat = '2006.01.02'
 disableSpecial1stPost = true
 
 [params.homeInfoParams]
-Title = '你好，我是 wujunru。'
+Title = '👋Hi，这里是Wjr’Log'
 Content = """
 在这里，留下一点思考的痕迹。
 
