@@ -52,7 +52,7 @@ summary: 一句话介绍这篇文章。
 支持 Markdown、代码块、表格、脚注和 HTML。
 ```
 
-文章地址为 `/posts/my-first-post/`。四篇迁移文章保留原有 slug、正文和图片地址。设置 `weight: 1` 可将文章置顶；不设置则按日期排序。正文二级和三级标题自动进入目录。
+文章地址为 `/posts/my-first-post/`。四篇迁移文章保留原有 slug、正文和图片地址。首页按发布日期倒序排列，最新文章显示在上方；文章不设置 `weight` 置顶权重。正文二级和三级标题自动进入目录。
 
 分类使用 `categories` 列表，按文章自动生成。没有文章的预设分类可以在 `content/categories/<分类名>/_index.md` 中定义。项目配图放在 `assets/projects/`，正文继续使用 `/assets/projects/...`；Hugo 会将这些资源映射到相同的公开地址。
 
