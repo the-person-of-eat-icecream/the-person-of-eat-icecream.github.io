@@ -5,3 +5,6 @@ __pycache__/
 *.zip
 
 previews/
+.tools/
+.hugo_build.lock
+resources/_gen/

@@ -1,0 +1,136 @@
+baseURL = 'https://the-person-of-eat-icecream.github.io/'
+title = 'w.'
+theme = 'PaperMod'
+defaultContentLanguage = 'zh'
+locale = 'zh-CN'
+hasCJKLanguage = true
+enableRobotsTXT = true
+publishDir = 'dist'
+copyright = '© wujunru'
+
+[languages.zh]
+label = '简体中文'
+locale = 'zh-CN'
+direction = 'ltr'
+weight = 1
+
+[pagination]
+pagerSize = 10
+
+[taxonomies]
+category = 'categories'
+
+[permalinks.page]
+posts = '/posts/:slug/'
+
+[outputs]
+home = ['HTML', 'RSS', 'JSON']
+
+[outputFormats.RSS]
+baseName = 'feed'
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.goldmark.extensions.cjk]
+enable = true
+eastAsianLineBreaks = true
+
+[markup.highlight]
+noClasses = false
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+ordered = false
+
+[params]
+env = 'production'
+author = 'wujunru'
+description = '关于学习、创造与日常的个人博客。把遇见的问题、读过的文字和偶然的灵感，慢慢写下来。'
+mainSections = ['posts']
+defaultTheme = 'auto'
+disableThemeToggle = false
+ShowReadingTime = true
+ShowPostNavLinks = true
+ShowBreadCrumbs = true
+ShowCodeCopyButtons = true
+ShowRssButtonInSectionTermList = true
+ShowShareButtons = false
+ShowWordCount = false
+ShowToc = true
+TocOpen = true
+DateFormat = '2006.01.02'
+disableSpecial1stPost = true
+
+[params.homeInfoParams]
+Title = '你好，我是 wujunru。'
+Content = """
+在这里，留下一点思考的痕迹。
+
+记录学习、创造与日常，保持好奇，慢慢生长。
+"""
+
+[params.assets]
+favicon = '/assets/favicon.svg'
+safari_pinned_tab = '/assets/favicon.svg'
+disableHLJS = true
+
+[params.label]
+text = 'w.'
+
+[[params.socialIcons]]
+name = 'rss'
+url = '/feed.xml'
+title = 'RSS 订阅'
+
+[params.fuseOpts]
+isCaseSensitive = false
+shouldSort = true
+includeMatches = true
+minMatchCharLength = 1
+threshold = 0.3
+ignoreLocation = true
+keys = ['title', 'summary', 'content']
+
+[[menus.main]]
+name = '首页'
+url = '/'
+weight = 10
+
+[[menus.main]]
+name = '分类'
+url = '/categories/'
+weight = 20
+
+[[menus.main]]
+name = '归档'
+url = '/archives/'
+weight = 30
+
+[[menus.main]]
+name = '搜索'
+url = '/search/'
+weight = 40
+
+[[menus.main]]
+name = '关于'
+url = '/about/'
+weight = 50
+
+# Keep article image URLs stable while Hugo compiles the theme assets.
+[[module.mounts]]
+source = 'assets'
+target = 'assets'
+
+[[module.mounts]]
+source = 'static'
+target = 'static'
+
+[[module.mounts]]
+source = 'assets/projects'
+target = 'static/assets/projects'
+
+[[module.mounts]]
+source = 'assets/favicon.svg'
+target = 'static/assets/favicon.svg'

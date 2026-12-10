@@ -1,64 +1,77 @@
 # w.
 
-wujunru 的个人博客。以 [Distill Blog Template](https://huggingface.co/spaces/lvwerra/distill-blog-template) 为基础，扩展为完整的中文个人博客。线上地址为 [w.](https://the-person-of-eat-icecream.github.io/)。
+wujunru 的中文个人博客，使用 [Hugo](https://gohugo.io/) 和 [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主题。
 
-包含首页、全文搜索、分类筛选、年份归档、关于页、独立文章链接、文章目录、阅读进度、原版 Distill 旁注和脚注、深浅色模式、RSS、站点地图和 404 页面。文章为构建时生成的 HTML，关闭 JavaScript 也可阅读。
+线上地址：https://the-person-of-eat-icecream.github.io/
 
-## 本地预览
+包含文章列表、中文全文搜索、分类、年份归档、关于页、文章目录、代码复制、上下篇导航、深浅色模式、RSS、站点地图和 404 页面。文章在构建时生成 HTML，关闭 JavaScript 也可阅读。
 
-需要 Python 3.12 或更高版本。在此目录运行：
+## 本地构建和预览
+
+需要 Python 3.12 或更高版本。首次获取仓库时需要同时拉取主题子模块：
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/build.py
-python scripts/check.py
-python -m http.server 8000 --directory dist --bind 127.0.0.1
+git submodule update --init --recursive
+python3 scripts/build.py
+python3 scripts/check.py
+python3 -m http.server 8000 --directory dist --bind 127.0.0.1
 ```
 
-打开 [本地预览](http://127.0.0.1:8000/)。修改文件后重新运行构建脚本并刷新页面。
+打开 http://127.0.0.1:8000/。修改文件后重新运行构建并刷新页面。
 
-## 修改个人资料
+构建脚本会在首次运行时，将 `.hugo-version` 指定的官方 Hugo 二进制下载到 `.tools/hugo`，并校验 SHA-256。支持 macOS 和 Linux，不修改系统安装，也不需要 pip 依赖。主题通过 Git 子模块固定在仓库记录的版本。`.tools/`、`dist/` 和 Hugo 缓存不提交到 Git。
 
-编辑 `site.json` 中的博客名、英文名、作者、简介和关于页文字。`url` 为正式站点地址；GitHub Actions 发布时自动采用 Pages 返回的正式地址。
+## 修改站点资料
 
-当前博客名和关于页是可修改的初始文案，三篇文章均为示例内容，不代表作者的真实经历。
+编辑 `hugo.toml`：
 
-## 写一篇新文章
+- `title`、`params.author` 和 `params.description` 为站点资料。
+- `params.homeInfoParams` 为首页介绍。
+- `menus.main` 为导航菜单。
+- `baseURL` 为正式网址；GitHub Actions 构建时使用 Pages 返回的地址。
 
-在 `content/` 中添加 `my-first-post.md`。文件名只能包含小写英文字母、数字和连字符，它会变成永久链接 `/posts/my-first-post/`。
+关于页正文在 `content/about.md`。`assets/css/extended/custom.css` 仅调整中文字体、图片图注和表格等阅读细节，布局与主题颜色沿用 PaperMod。
+
+## 写新文章
+
+在 `content/posts/` 中添加 Markdown 文件，文件名和 `slug` 保持一致。示例：
 
 ```markdown
 ---
 title: 我的第一篇文章
-date: 2026-11-27
-category: 随笔
+slug: my-first-post
+date: 2026-12-10
+categories: [视觉感知]
 summary: 一句话介绍这篇文章。
-featured: false
 ---
 
 从这里开始写正文。
 
 ## 第一个小标题
 
-支持 Markdown、代码块、链接、列表和 HTML。
+支持 Markdown、代码块、表格、脚注和 HTML。
 ```
 
-把一篇文章的 `featured` 设为 `true`，即可显示在首页的置顶区域。若多篇置顶，优先展示日期最近的一篇。分类和归档自动生成。标题、日期、分类和摘要必填。使用 `##` 二级标题会自动生成文章目录。
+文章地址为 `/posts/my-first-post/`。四篇迁移文章保留原有 slug、正文和图片地址。设置 `weight: 1` 可将文章置顶；不设置则按日期排序。正文二级和三级标题自动进入目录。
 
-旁注写法：`<aside>这是一条旁注。</aside>`。Distill 脚注写法：`正文<d-footnote>脚注内容。</d-footnote>`。
+分类使用 `categories` 列表，按文章自动生成。没有文章的预设分类可以在 `content/categories/<分类名>/_index.md` 中定义。项目配图放在 `assets/projects/`，正文继续使用 `/assets/projects/...`；Hugo 会将这些资源映射到相同的公开地址。
+
+搜索索引为 `/index.json`，仅包含文章；RSS 继续使用 `/feed.xml`，归档、搜索和关于页不进入订阅。
 
 ## 发布到 GitHub Pages
 
-1. 在 **the-person-of-eat-icecream** 账户下创建名为 **the-person-of-eat-icecream.github.io** 的公开仓库。若已存在，先备份并确认如何整合，不能直接覆盖。
-2. 将**本目录内部的源文件**上传到仓库的 `main` 分支，包含隐藏的 `.github/workflows/deploy.yml`，不包含 `.venv/` 和 `dist/`。不要把 `quiet-notes` 外层目录一起上传。
-3. 在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-4. 在 **Actions → Build and deploy blog** 运行工作流，或向 `main` 推送新的提交。
-5. 工作流成功后，访问 [线上博客](https://the-person-of-eat-icecream.github.io/)。
+仓库的 `.github/workflows/deploy.yml` 在推送 `main` 后自动拉取主题、安装固定版本 Hugo、构建、校验链接并发布 `dist/`。GitHub 仓库 **Settings → Pages → Build and deployment → Source** 应设为 **GitHub Actions**。
 
-之后新增或修改 Markdown 文章并推送到 `main`，网站会自动重新构建和部署。不需要付费服务器或数据库。此仓库使用 GitHub 提供的 Pages 工作流，仅部署生成的 `dist/`。
+```sh
+git add <修改的文件>
+git commit -m "更新博客"
+git push origin main
+```
 
-## 原模板许可
+在 GitHub Actions 查看 **Build and deploy blog** 工作流。构建脚本和检查脚本同时适用于本地与 CI。
 
-使用了原模板的 Distill 文章组件，保留了其原始版权和许可证。详见 `THIRD_PARTY_NOTICES.md` 和 `assets/vendor/LICENSE-2.0.txt`。
+## 更新主题和 Hugo
+
+主题更新：`git submodule update --remote themes/PaperMod`，检查后提交新的子模块版本。Hugo 更新：修改 `.hugo-version`，再运行 `python3 scripts/install_hugo.py`、构建及校验。
+
+第三方许可说明见 `THIRD_PARTY_NOTICES.md`。PaperMod 的许可随主题子模块保留。

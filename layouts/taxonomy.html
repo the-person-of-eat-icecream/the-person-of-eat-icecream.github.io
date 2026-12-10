@@ -1,0 +1,11 @@
+{{- define "main" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{- end }}
+</header>
+<ul class="terms-tags">
+    {{- range .Pages.ByTitle }}
+    <li><a href="{{ .Permalink }}">{{ .LinkTitle }} <sup><strong><sup>{{ len .RegularPages }}</sup></strong></sup></a></li>
+    {{- end }}
+</ul>
+{{- end }}
