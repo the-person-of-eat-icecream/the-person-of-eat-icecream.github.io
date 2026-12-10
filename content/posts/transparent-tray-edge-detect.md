@@ -57,7 +57,7 @@ summary: 记录我在透明吸塑托盘上的 6D 定位实践：在 3D 建模困
 
 项目并没有只写死一种算法，而是在现场不同摆法和相机视角下，逐步长出了三个独立入口（各自维护独立 YAML 配置，不能互相混用参数）：
 
-### 1. 基础四边法（`line_detect_big`）
+### 1. 基础四边法
 
 最直接的思路，适用于<strong>单盘放置、托盘上口四周边缘基本完整可见</strong>的场景（例如白色桌面）。
 
@@ -65,12 +65,12 @@ summary: 记录我在透明吸塑托盘上的 6D 定位实践：在 3D 建模困
 
 <figure>
 <img src="/assets/projects/transparent-tray/four-edge-result.jpg" alt="基础四边法在透明托盘上的检测可视化，红色自动裁剪框内绿色四边贴合托盘外缘，中心绘出红绿蓝位姿坐标轴" loading="lazy" width="760" height="545" style="width:100%;max-width:760px;height:auto;display:block;margin-inline:auto">
-<figcaption>基础四边法（line_detect_big）可视化示意：红框为自动定位的裁剪区域，绿线为拟合出的四条外边，中心为 PnP 求解后的托盘坐标系。</figcaption>
+<figcaption>基础四边法可视化示意：红框为自动定位的裁剪区域，绿线为拟合出的四条外边，中心为 PnP 求解后的托盘坐标系。</figcaption>
 </figure>
 
 它的局限在货架场景里很快暴露出来：托盘一摞叠在一起时，外轮廓往往和货架立柱或底座粘连，近侧边又被多层透明壁的重影干扰；更重要的是，单纯拟合出一个平面矩形，<strong>无法判断它对应的是最上层还是整摞的投影</strong>。
 
-### 2. 叠盘顶面三边法（`line_detect_stack_head_old`）
+### 2. 叠盘顶面三边法
 
 为了解决近侧边不可靠的问题，第二版思路转向<strong>只观测顶面的远侧上边和左右两条侧边</strong>。
 
@@ -78,12 +78,12 @@ summary: 记录我在透明吸塑托盘上的 6D 定位实践：在 3D 建模困
 
 <figure>
 <img src="/assets/projects/transparent-tray/stack-head-result.jpg" alt="叠盘顶面三边法在多层透明叠盘上的检测可视化，绿线拟合远侧上边与左右侧边交出 TL 与 TR，并按实测长宽推算顶层近侧边 BL 与 BR，中心绘出红绿蓝位姿坐标轴" loading="lazy" width="930" height="600" style="width:100%;max-width:930px;height:auto;display:block;margin-inline:auto">
-<figcaption>叠盘顶面三边法（line_detect_stack_head_old）可视化示意：由顶面远侧上边与左右侧边交出 TL/TR，按实测长宽直接推算顶层近侧边 BL/BR 并求解 PnP，绕开下方多层透明叠边的重影干扰。</figcaption>
+<figcaption>叠盘顶面三边法可视化示意：由顶面远侧上边与左右侧边交出 TL/TR，按实测长宽直接推算顶层近侧边 BL/BR 并求解 PnP，绕开下方多层透明叠边的重影干扰。</figcaption>
 </figure>
 
 这套做法避开了近侧叠层重影，但仍然强依赖<strong>远侧上边清晰可见</strong>。一旦整摞托盘推得靠里、远侧贴近货架背板，或者相机俯角把远侧上边挤到画面边缘，补全轮廓拟合就会失败。
 
-### 3. 整摞三边与高度差法（`line_detect_height_offset`）
+### 3. 整摞三边与高度差法
 
 货架叠盘真正最稳定的图像特征，其实不是顶面四边，而是<strong>整摞托盘的左右外沿</strong>和<strong>整摞最底部的下边缘</strong>。第三种方法索性围绕这三条最稳的实测边重建顶层位姿：
 
@@ -94,7 +94,7 @@ summary: 记录我在透明吸塑托盘上的 6D 定位实践：在 3D 建模困
 
 <figure>
 <img src="/assets/projects/transparent-tray/height-offset-result.jpg" alt="整摞三边与高度差法在多层透明叠盘上的检测可视化，绿线为左右实测外沿，红线为整摞实测下边缘，橙线和黄点为推算出的顶层近侧边与四角，中心为顶层位姿坐标轴" loading="lazy" width="930" height="600" style="width:100%;max-width:930px;height:auto;display:block;margin-inline:auto">
-<figcaption>三边高度差法（line_detect_height_offset）可视化示意：左右绿线与整摞底部红线为实际观测边，橙色近侧边与 TL/TR/BL/BR 四个角点由物理尺寸和法向高度差推算，中心 C 为顶层位姿坐标系。</figcaption>
+<figcaption>三边高度差法可视化示意：左右绿线与整摞底部红线为实际观测边，橙色近侧边与 TL/TR/BL/BR 四个角点由物理尺寸和法向高度差推算，中心 C 为顶层位姿坐标系。</figcaption>
 </figure>
 
 ## 从三条直线到顶层 6D 位姿
