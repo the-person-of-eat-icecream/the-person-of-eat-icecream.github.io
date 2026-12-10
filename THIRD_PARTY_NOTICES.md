@@ -6,7 +6,7 @@ This blog uses the unmodified [PaperMod Hugo theme](https://github.com/adityatel
 
 PaperMod is licensed under the MIT License. Copyright and license text are retained in `themes/PaperMod/LICENSE`. The theme includes its own notices for bundled components. The deployed footer retains the Hugo and PaperMod credits.
 
-Local extensions consist of the Chinese site configuration, content, typography overrides, taxonomy and 404 templates, build checks, and deployment scripts. Theme sources are not edited.
+Local extensions consist of the Chinese site configuration, content, typography overrides, taxonomy and 404 templates, build checks, and deployment scripts. `layouts/_partials/head.html` is derived from PaperMod's head template with theme CSS inlined for reliable page rendering. Theme submodule sources are not edited.
 
 ## Hugo
 

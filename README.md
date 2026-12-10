@@ -32,6 +32,10 @@ python3 -m http.server 8000 --directory dist --bind 127.0.0.1
 
 关于页正文在 `content/about.md`。`assets/css/extended/custom.css` 调整中文字体、图片图注和表格等阅读细节，并在宽屏文章页使用右侧吸附目录；窄屏保留正文上方的折叠目录。主题颜色沿用 PaperMod。
 
+`layouts/_partials/head.html` 覆盖主题的页面头部，将完整主题 CSS 内联到 HTML 中，避免外部样式请求失败或发布缓存错配造成无样式页面。升级主题时，需要对照上游 `head.html` 同步检查这个覆盖文件。
+
+`static/assets/css/` 保留切换前的样式文件，供仍缓存旧 HTML 的访问者使用；新页面直接使用内联样式。
+
 ## 写新文章
 
 在 `content/posts/` 中添加 Markdown 文件，文件名和 `slug` 保持一致。示例：

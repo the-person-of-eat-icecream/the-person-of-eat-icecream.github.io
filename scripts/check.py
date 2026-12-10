@@ -48,6 +48,7 @@ for source, document in documents.items():
     if not document.is_redirect:
         assert document.h1_count == 1, f'{source}: expected exactly one h1'
         assert document.has_main, f'{source}: missing main content'
+        assert 'site-styles' in document.ids, f'{source}: missing embedded theme stylesheet'
     for link in document.links:
         parsed = urlparse(link)
         if parsed.netloc and parsed.netloc != SITE.netloc:
