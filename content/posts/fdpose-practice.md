@@ -6,9 +6,19 @@ categories: ["视觉感知"]
 summary: 记录我对 FoundationPose 的架构梳理与工程实践：拆解统一有模型/无模型的算法网络架构与机器人分层服务架构，在 Orin 上与 WAPR 同台测试，并用示教关系计算双臂抓取目标。
 ---
 
-在上一篇 WAPR 的实践里，FoundationPose 是我放在 Orin 上做对比的另一名选手。这篇单独把它拿出来讲：它是什么，思路和 WAPR 有什么不同，实测表现如何，以及它在工程链路里能扮演什么角色。
-
-先说结论：它和 WAPR 是同一赛道的两种解法——都是"未见物体零样本位姿估计"，都不需要针对新物体重新训练。但在最关键的假设上，它比 WAPR 更进一步：<strong>没有 CAD 模型也可以</strong>。
+<div class="post-lead">
+<p class="post-lead-main">面对产线上<strong>频繁换型、甚至缺少 CAD 模型</strong>的新物体，本文拆解零样本 6D 位姿基础模型 <strong>FoundationPose</strong> 的统一算法架构与机器人 <strong>ROS V2 分层服务实践</strong>——无需针对新物体重新训练，通过“单次低频定位 + 离线示教关系复用”直接驱动双臂抓取。</p>
+<ul>
+<li><strong>吃透统一架构</strong>：完整拆解有模型/无模型双入口、RefineNet 迭代修正、ScoreNet 两级对比评分与跟踪支路；</li>
+<li><strong>边缘端真实对比</strong>：给出 Jetson Orin 上与 WAPR 同台测试的平移一致性与耗时代价；</li>
+<li><strong>工程链路可复用</strong>：无状态 ROS V2 位姿服务配合 <code>T_object_tcp</code> 示教矩阵，换新物体无需改动运动链路。</li>
+</ul>
+<div class="post-lead-cta">
+<a href="#模型与算法架构">先看模型与算法架构 →</a>
+<a href="#在-orin-上的同台测试">看 Orin 同台实测</a>
+<a href="#工程分层架构与机器人接入">看机器人服务架构</a>
+</div>
+</div>
 
 ## 它是什么
 
