@@ -7,6 +7,7 @@ summary: 从四周边框点云计算双臂抓取 TCP，从二维四边与深度�
 ---
 
 <div class="post-lead">
+<img class="post-lead-visual" src="/assets/projects/tray-pose/target-object.png" alt="适用目标物体：规则矩形外框、盘内含屏幕或杂物的不透明工业托盘，使用四周边框带与深度平面定位" width="1600" height="520">
 <p class="post-lead-main">面对外形规则、盘内带有屏幕或杂物的工业托盘，直接对整块分割点云求均值容易受内部区域偏移影响；本文提供两条 <strong>RGB-D 边框几何定位路线</strong>——<strong>边框点云法</strong>直接算出双臂抓取 TCP，<strong>四边平面法</strong>结合二维四边与深度平面恢复托盘位姿，并封装为传图式 ROS 服务。</p>
 <ul>
 <li><strong>避开盘内深度干扰</strong>：只提取外框与屏幕之间的四条顶面边带，或用平面拟合筛选可信深度点；</li>

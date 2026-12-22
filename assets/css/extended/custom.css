@@ -30,6 +30,15 @@ body {
     color: var(--primary);
 }
 
+.post-lead-visual {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
 .post-lead ul {
     margin: 0 0 18px;
     padding-inline-start: 20px;

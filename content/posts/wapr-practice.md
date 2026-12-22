@@ -7,6 +7,7 @@ summary: 记录我对 WAPR 的实践与验证：在 8 GB 显存的笔记本上�
 ---
 
 <div class="post-lead">
+<img class="post-lead-visual" src="/assets/projects/wapr/target-object.png" alt="适用目标物体：已有三维模型的未见工业零件、无纹理泡沫托盘与密集堆叠金属件" width="1600" height="520">
 <p class="post-lead-main">想在 <strong>8 GB 显存笔记本与 Jetson Orin 边缘设备</strong>上跑通未见物体 6D 位姿估计？本文完整记录 <strong>WAPR</strong> 从环境部署、TensorRT 加速、RealSense 自采数据接入到 <strong>166 个真实物体批量精度测试</strong>与工业零件堆叠场景排雷的全过程。</p>
 <ul>
 <li><strong>避开边缘部署显存坑</strong>：给出 8 GB 显存下的检测/位姿模型裁剪、PyTorch 与 TensorRT 后端切换实测；</li>

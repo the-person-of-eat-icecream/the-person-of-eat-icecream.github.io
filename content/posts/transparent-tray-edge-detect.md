@@ -7,6 +7,7 @@ summary: 记录我在透明吸塑托盘上的 6D 定位实践：在 3D 建模困
 ---
 
 <div class="post-lead">
+<img class="post-lead-visual" src="/assets/projects/transparent-tray/target-object.png" alt="适用目标物体：透明与强反光规则吸塑托盘（单盘与货架多层叠放），仅需单帧 RGB 与已知物理尺寸" width="1600" height="520">
 <p class="post-lead-main">针对透明吸塑托盘<strong>深度图失效、难做 3D 建模、YOLO 标注易漂移</strong>的问题，本文采用<strong>单帧纯 RGB 边缘检测 + 三维投影几何</strong>直接恢复 6D 位姿——<strong>无需深度相机、无需训练数据、无需 GPU</strong>，覆盖桌面单盘与多层货架叠盘场景。</p>
 <ul>
 <li><strong>绕开透明材质死穴</strong>：不依赖点云和神经网络权重，仅靠 OpenCV 边缘提取与已知托盘物理尺寸先验；</li>

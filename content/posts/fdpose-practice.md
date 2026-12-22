@@ -7,6 +7,7 @@ summary: 记录我对 FoundationPose 的架构梳理与工程实践：拆解统�
 ---
 
 <div class="post-lead">
+<img class="post-lead-visual" src="/assets/projects/fdpose/target-object.png" alt="适用目标物体：产线频繁换型、甚至无 CAD 模型的任意不透明刚体（盒体、托盘、零件）" width="1600" height="520">
 <p class="post-lead-main">面对产线上<strong>频繁换型、甚至缺少 CAD 模型</strong>的新物体，本文拆解零样本 6D 位姿基础模型 <strong>FoundationPose</strong> 的统一算法架构与机器人 <strong>ROS V2 分层服务实践</strong>——无需针对新物体重新训练，通过“单次低频定位 + 离线示教关系复用”直接驱动双臂抓取。</p>
 <ul>
 <li><strong>吃透统一架构</strong>：完整拆解有模型/无模型双入口、RefineNet 迭代修正、ScoreNet 两级对比评分与跟踪支路；</li>
