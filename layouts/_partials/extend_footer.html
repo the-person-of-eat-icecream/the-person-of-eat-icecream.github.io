@@ -1,0 +1,101 @@
+{{- if .IsPage }}
+<script>
+(() => {
+    const imgs = [...document.querySelectorAll('.post-content img')].filter(img => !img.closest('a'));
+    if (!imgs.length) return;
+
+    let overlay = null;
+    let prevOverflow = '';
+
+    const close = () => {
+        if (!overlay) return;
+        const target = overlay;
+        overlay = null;
+        document.body.style.overflow = prevOverflow;
+        target.classList.remove('is-open');
+        setTimeout(() => target.remove(), 180);
+    };
+
+    const open = (img) => {
+        if (overlay) close();
+        prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const el = document.createElement('div');
+        el.className = 'img-lightbox';
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-modal', 'true');
+        el.setAttribute('aria-label', img.alt || '放大查看图片');
+
+        const hint = document.createElement('div');
+        hint.className = 'img-lightbox-hint';
+        hint.textContent = '点击图片切换原图大小 · 点击空白处或按 Esc 关闭';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'img-lightbox-close';
+        closeBtn.setAttribute('aria-label', '关闭放大图');
+        closeBtn.textContent = '×';
+
+        const stage = document.createElement('div');
+        stage.className = 'img-lightbox-stage';
+
+        const zoomed = document.createElement('img');
+        zoomed.className = 'img-lightbox-img';
+        zoomed.src = img.currentSrc || img.src;
+        zoomed.alt = img.alt || '';
+        stage.appendChild(zoomed);
+
+        const fig = img.closest('figure');
+        const capText = (fig?.querySelector('figcaption')?.textContent || img.alt || '').trim();
+
+        el.appendChild(hint);
+        el.appendChild(closeBtn);
+        el.appendChild(stage);
+        if (capText) {
+            const cap = document.createElement('p');
+            cap.className = 'img-lightbox-caption';
+            cap.textContent = capText;
+            el.appendChild(cap);
+        }
+
+        zoomed.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stage.classList.toggle('is-actual');
+        });
+        stage.addEventListener('click', (e) => {
+            if (e.target === stage) close();
+        });
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            close();
+        });
+        el.addEventListener('click', (e) => {
+            if (e.target === el) close();
+        });
+
+        document.body.appendChild(el);
+        overlay = el;
+        requestAnimationFrame(() => el.classList.add('is-open'));
+        closeBtn.focus();
+    };
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay) close();
+    });
+
+    imgs.forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.title = '点击放大查看';
+        img.addEventListener('click', () => open(img));
+        img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open(img);
+            }
+        });
+    });
+})();
+</script>
+{{- end }}
